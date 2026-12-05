@@ -417,7 +417,7 @@ Observed on 2026-09-18 for https://github.com/bannzai/SecChain/issues/38 with `s
 
 | Layer | Runs where | Covers |
 | --- | --- | --- |
-| Unit tests against an in-memory Keychain double | Anywhere, including CI on pull requests from forks | Repository identification, isolation, scopes, environments (which secrets `run` gets, moving secrets into an environment), both definition files, error translation, environment construction for `run`, no-leak assertions |
+| Unit tests against an in-memory Keychain double | Anywhere, including CI (pushes to main, and the manual run on a pull request's branch before it is merged) | Repository identification, isolation, scopes, environments (which secrets `run` gets, moving secrets into an environment), both definition files, error translation, environment construction for `run`, no-leak assertions |
 | Signed integration tests against the real data protection keychain | A Mac with the team's signing identity | Add / update / delete in a repository scope and in a shared scope, secrets of an environment and moving secrets into one, sync attribute handling, interoperability between the app and the embedded tool |
 | Manual checks | Two Macs and an iPhone on the same Apple Account | Actual iCloud Keychain propagation, authentication prompts on real hardware |
 
