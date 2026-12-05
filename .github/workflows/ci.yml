@@ -1,7 +1,10 @@
+# build-and-test uses a macOS runner for more than 5 minutes, so it does not run on pull request pushes.
+# auto-merge-pr.sh runs a workflow carrying the next line on the pull request's head before merging it.
+# dispatch-before-merge: paths-ignore=\.md$|^docs/
 name: CI
 
 on:
-  pull_request:
+  workflow_dispatch:
   push:
     branches:
       - main
