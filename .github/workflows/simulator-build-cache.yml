@@ -1,0 +1,25 @@
+# simulator-session.yml のセッションが復元するアプリのビルドキャッシュを作って保存する。
+# `with:` の値は simulator-session.yml が session.yml に渡す値と同じにする
+# (違うとキーかビルドの設定が合わず、成果物が使われない)。
+name: simulator-build-cache
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: simulator-build-cache
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  build-cache:
+    permissions:
+      contents: read
+    uses: bannzai/simtunnel/.github/workflows/build-cache.yml@e2bcf5492bde278d0def4c5fe317802b74e7ba1d # main 2026-12-09
+    with:
+      device: iPhone 17
+      build_project: SecChain.xcodeproj
+      build_scheme: SecChainiOS
