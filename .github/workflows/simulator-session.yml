@@ -32,7 +32,7 @@ jobs:
       id-token: write # Tailscale authenticates the runner through OIDC
       contents: read
     # simtunnel has no release tags, so a commit of its main branch is pinned.
-    uses: bannzai/simtunnel/.github/workflows/session.yml@bcd45174e03f11dcb156c315ae1d8adad788a298 # main 2026-10-29
+    uses: bannzai/simtunnel/.github/workflows/session.yml@e2bcf5492bde278d0def4c5fe317802b74e7ba1d # main 2026-12-09
     with:
       session: ${{ inputs.session }}
       device: ${{ inputs.device }}
