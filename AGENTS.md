@@ -11,7 +11,9 @@
 
 ## Verification
 
-Run these after every change, save the full output under `./tmp/`, and inspect the whole log with `grep -i -e warning -e error` rather than a truncated tail.
+Which machine builds, tests, runs the simulator, and runs the macOS app is not decided in this repository: follow the user settings (`~/.claude/CLAUDE.md`, the "実行場所の判定" section of the verify skill `~/.claude/skills/verify/SKILL.md`, Phase 1 of the ios-simulator skill `~/.claude/skills/ios-simulator/SKILL.md`, and Phase 1 of the macos-simtunnel skill `~/.claude/skills/macos-simtunnel/SKILL.md`). Below are only the checks and entry points specific to this repository.
+
+Save the full output of a check under `./tmp/` and inspect the whole log with `grep -i -e warning -e error` rather than a truncated tail.
 
 | Command | Purpose |
 | --- | --- |
@@ -31,15 +33,14 @@ Run these after every change, save the full output under `./tmp/`, and inspect t
 | `make cli` | Symlink the embedded tool from the installed app into `~/.local/bin/secchain` |
 | `make screenshots` | The App Store screenshots of the iOS app, in every language and for both device classes, into `fastlane/screenshots` (`scripts/generate_screenshots/README.md`). Runs simulators, so not in CI |
 
-An unsigned `swift build` product cannot read SecChain's Keychain items (`documents/PROJECT.md`, design decision 2). Verify command-line behavior that touches the Keychain through `make macos` and `make cli`, not through `swift run`.
+An unsigned `swift build` product cannot read SecChain's Keychain items (`documents/PROJECT.md`, design decision 2). Verify command-line behavior that touches the Keychain through `make macos` and `make cli`, not through `swift run`. Both need the team's signing identity, which CI runners and simtunnel sessions do not have.
 
 Follow `.claude/rules/secret-handling.md` during verification: use fake values and never echo a secret value into a log, an issue, or a pull request.
 
 ### Checking screens
 
-Which machine builds, tests, and runs the simulator is not decided in this repository: follow the user settings (`~/.claude/CLAUDE.md`, the "実行場所の判定" section of the verify skill `~/.claude/skills/verify/SKILL.md`, and Phase 1 of the ios-simulator skill `~/.claude/skills/ios-simulator/SKILL.md`). Below are only the entry points specific to this repository.
+Where screens are checked follows the user settings named at the top of "Verification". The entry points of this repository:
 
-- The macOS app is checked through simtunnel, not launched on the working Mac, because the user settings decide that the macOS app is not built, tested, or checked on the working Mac (Phase 1 of the macos-simtunnel skill `~/.claude/skills/macos-simtunnel/SKILL.md`).
 - The local iOS Simulator entry point is `make ios` (the project's simulator, started through `sim-boot`).
 - A simtunnel session cannot do a check that is not made of tap, type, and screenshot operations (XCUITest, `xcrun simctl` as the subject of the check).
 - When using simtunnel (the app runs on a GitHub Actions macOS runner, in an iOS Simulator or on the runner's desktop for the macOS app, that joins the maintainer's tailnet):
